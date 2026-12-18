@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Radio San Cristóbal en vivo | radio.com.ve</title>
+    <meta name="description" content="Escucha en vivo las 26 emisoras de San Cristóbal, Táchira, y Radio Impacto Digital. Elige una, mira su logotipo y guarda tus favoritas en un reproductor hecho para la radio.">
+    <meta name="theme-color" content="#07110f">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_VE">
+    <meta property="og:title" content="Radio San Cristóbal en vivo | radio.com.ve">
+    <meta property="og:description" content="27 emisoras en un solo dial: la radio de San Cristóbal, Táchira, y Radio Impacto Digital en vivo. Elige una y escucha.">
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="./assets/fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <script defer src="./assets/js/data.js"></script>
+    <script defer src="./assets/js/app.js"></script>
+  </head>
+  <body data-player-state="idle" data-selected="imaginacion">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="site-header" id="inicio">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="Radio San Cristóbal, volver al inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="2.3" fill="currentColor"></circle>
+              <path d="M7.4 7.4a6.5 6.5 0 0 0 0 9.2M16.6 7.4a6.5 6.5 0 0 1 0 9.2M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>radio<span>.com.ve</span></strong>
+            <small>San Cristóbal · Táchira</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="#directorio">Emisoras</a>
+          <a href="#directorio" data-jump-filter="favorites">Favoritas</a>
+          <a href="#como-funciona">Cómo funciona</a>
+        </nav>
+
+        <div class="header-meta" role="group" aria-label="Hora local en San Cristóbal">
+          <time class="local-time" id="localTime" datetime="2026-12-18T12:00:00-04:00">12:00 PM</time>
+          <span class="header-dot" aria-hidden="true"></span>
+          <span>VET</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">27 emisoras <span aria-hidden="true">·</span> un solo dial</p>
+            <h1 id="hero-title">La radio de <em>San Cristóbal,</em> en un solo dial.</h1>
+            <p class="hero-lead">Descubre las emisoras de San Cristóbal, Táchira. Elige una, dale play y lleva la ciudad contigo. Ahora también suena Radio Impacto Digital.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="heroPlay" type="button" aria-label="Reproducir Imaginación 96.1 FM">
+                <span class="btn-icon icon-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z"></path></svg>
+                </span>
+                <span class="btn-icon icon-pause" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"></rect><rect x="13.5" y="5" width="4" height="14" rx="1.2"></rect></svg>
+                </span>
+                <span class="btn-icon icon-spinner" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 20"></circle></svg>
+                </span>
+                <span id="heroPlayLabel">Escuchar ahora</span>
+              </button>
+              <a class="btn btn-quiet" href="#directorio">
+                Explorar emisoras
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </a>
+            </div>
+            <dl class="hero-proof" aria-label="Resumen del directorio">
+              <div class="proof-item">
+                <dt>27</dt>
+                <dd>señales en vivo</dd>
+              </div>
+              <div class="proof-item">
+                <dt>21</dt>
+                <dd>en FM</dd>
+              </div>
+              <div class="proof-item">
+                <dt>4</dt>
+                <dd>en línea</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-stage">
+            <div class="stage-halo" aria-hidden="true"></div>
+            <div class="stage-ring stage-ring-one" aria-hidden="true"></div>
+            <div class="stage-ring stage-ring-two" aria-hidden="true"></div>
+
+            <div class="tuner-card">
+              <div class="tuner-head">
+                <span class="tuner-label"><span class="signal-beacon" aria-hidden="true"></span> AHORA EN EL DIAL</span>
+                <span class="tuner-id">EDICIÓN SC</span>
+              </div>
+
+              <div class="tuner-body" id="tunerBody">
+                <span class="tuner-ghost" id="tunerGhost" aria-hidden="true">96.1</span>
+                <span class="logo-frame hero-logo plate--tile" id="heroLogoFrame">
+                  <img id="heroLogo" src="./assets/stations/imaginacion.webp" alt="Logotipo de Imaginación 96.1 FM" width="720" height="720">
+                </span>
+                <div class="tuner-caption">
+                  <div class="tuner-copy">
+                    <h2 id="heroStationName">Imaginación</h2>
+                    <p id="heroStationMeta">96.1 FM <span aria-hidden="true">·</span> San Cristóbal, Táchira</p>
+                  </div>
+                  <button class="tuner-play" id="heroTunerPlay" type="button" aria-label="Reproducir Imaginación 96.1 FM">
+                    <span class="icon-play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z"></path></svg>
+                    </span>
+                    <span class="icon-pause" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"></rect><rect x="13.5" y="5" width="4" height="14" rx="1.2"></rect></svg>
+                    </span>
+                    <span class="icon-spinner" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 20"></circle></svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="tuner-foot">
+                <div class="wave hero-wave" id="heroWave" aria-hidden="true"></div>
+                <span id="heroStatus">Listo para escuchar</span>
+              </div>
+            </div>
+
+            <div class="floating-pill floating-pill-one" aria-hidden="true">
+              <span class="mini-eq"><i></i><i></i><i></i></span>
+              Señal en vivo
+            </div>
+            <div class="floating-pill floating-pill-two" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s6.5-4.4 6.5-10.1A6.5 6.5 0 0 0 5.5 10.9C5.5 16.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"></path><circle cx="12" cy="10.6" r="2.3" stroke="currentColor" stroke-width="1.6"></circle></svg>
+              San Cristóbal, Táchira
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="directory" id="directorio" aria-labelledby="directory-title">
+        <div class="container">
+          <div class="directory-head">
+            <div class="directory-intro">
+              <p class="eyebrow">El dial completo</p>
+              <h2 id="directory-title">Elige tu frecuencia.</h2>
+              <p>Las emisoras de San Cristóbal y la señal en línea de Radio Impacto Digital, en un mismo lugar. Busca, guarda tus favoritas y empieza a escuchar.</p>
+            </div>
+
+            <div class="search-box" role="search">
+              <label class="sr-only" for="stationSearch">Buscar emisora o frecuencia</label>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"></circle><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+              <input id="stationSearch" type="search" placeholder="Buscar emisora o frecuencia…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="searchHint">
+              <span id="searchHint" class="sr-only">Puedes buscar por nombre, frecuencia o alias. Pulsa la barra diagonal para enfocar este campo.</span>
+              <button class="clear-search" id="clearSearch" type="button" aria-label="Limpiar búsqueda" hidden>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+              </button>
+              <kbd aria-hidden="true">/</kbd>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-chips" role="group" aria-label="Filtrar emisoras por tipo">
+              <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">Todas <span data-count="all">27</span></button>
+              <button class="filter-chip" type="button" data-filter="favorites" aria-pressed="false">Favoritas <span data-count="favorites">0</span></button>
+              <button class="filter-chip" type="button" data-filter="FM" aria-pressed="false">FM <span data-count="FM">21</span></button>
+              <button class="filter-chip" type="button" data-filter="AM" aria-pressed="false">AM <span data-count="AM">2</span></button>
+              <button class="filter-chip" type="button" data-filter="ONLINE" aria-pressed="false">En línea <span data-count="ONLINE">4</span></button>
+            </div>
+            <p class="result-count" id="resultCount" role="status" aria-live="polite">Mostrando 27 emisoras</p>
+          </div>
+
+          <div class="station-grid" id="stationGrid"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 2.3 5.6M4 12v5m0-5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+            <h3 id="emptyTitle">No encontramos esa emisora</h3>
+            <p id="emptyMessage">Prueba con otro nombre o frecuencia.</p>
+            <button class="btn btn-quiet btn-small" id="emptyAction" type="button">Ver todas las emisoras</button>
+          </div>
+
+          <noscript>
+            <p class="noscript-note">Activa JavaScript para explorar las emisoras y usar el reproductor.</p>
+          </noscript>
+        </div>
+      </section>
+
+      <section class="how" id="como-funciona" aria-labelledby="how-title">
+        <div class="container how-grid">
+          <div class="how-intro">
+            <p class="eyebrow">Así de fácil</p>
+            <h2 id="how-title">Un dial.<br>Cero complicaciones.</h2>
+            <p>Tu ciudad suena al instante. Sin registros, sin vueltas y sin instalar nada.</p>
+          </div>
+
+          <div class="how-content">
+            <ol class="steps">
+              <li class="step">
+                <span class="step-num" aria-hidden="true">01</span>
+                <h3>Encuentra tu emisora</h3>
+                <p>Busca por nombre o frecuencia, o filtra entre FM, AM y señales en línea.</p>
+              </li>
+              <li class="step">
+                <span class="step-num" aria-hidden="true">02</span>
+                <h3>Pulsa play</h3>
+                <p>La emisora se abre en el reproductor con su logotipo, su nombre y su señal en vivo.</p>
+              </li>
+              <li class="step">
+                <span class="step-num" aria-hidden="true">03</span>
+                <h3>Guarda tus favoritas</h3>
+                <p>Toca el corazón para armar tu propio dial y encontrarlo la próxima vez.</p>
+              </li>
+            </ol>
+            <p class="how-shortcut">
+              <span>Atajos de teclado</span>
+              <kbd>/</kbd> buscar
+              <kbd>K</kbd> reproducir o pausar
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-about">
+          <a class="brand brand-footer" href="#inicio" aria-label="Radio San Cristóbal, volver al inicio">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="2.3" fill="currentColor"></circle>
+                <path d="M7.4 7.4a6.5 6.5 0 0 0 0 9.2M16.6 7.4a6.5 6.5 0 0 1 0 9.2M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="brand-copy">
+              <strong>radio<span>.com.ve</span></strong>
+              <small>Edición San Cristóbal</small>
+            </span>
+          </a>
+          <p>La radio de San Cristóbal, Táchira, en un solo lugar. Señales y logotipos pertenecen a sus respectivas emisoras.</p>
+        </div>
+        <nav class="footer-links" aria-label="Enlaces del pie de página">
+          <a href="#directorio">Explorar emisoras</a>
+          <a href="#directorio" data-jump-filter="favorites">Mis favoritas</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="https://radio.com.ve/imaginacion-96.1fm-san-cristobal-tachira" target="_blank" rel="noopener noreferrer">Fuente: radio.com.ve <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <span>© <span id="currentYear">2026</span> · Radio San Cristóbal</span>
+        <span>Hecho con <span aria-hidden="true">♥</span><span class="sr-only">cariño</span> para el Táchira</span>
+      </div>
+    </footer>
+
+    <aside class="player-dock" id="player" data-state="idle" aria-label="Reproductor de radio en vivo">
+      <div class="player-inner">
+        <div class="player-station">
+          <span class="player-logo plate--tile" id="playerLogoWrap">
+            <img id="playerLogo" src="./assets/stations/imaginacion.webp" alt="Logotipo de Imaginación 96.1 FM" width="96" height="96">
+          </span>
+          <span class="player-copy">
+            <span class="player-state"><span class="status-dot" aria-hidden="true"></span><span id="playerState">LISTO</span></span>
+            <strong id="playerName">Imaginación</strong>
+            <span id="playerMeta">96.1 FM · San Cristóbal, Táchira</span>
+          </span>
+          <button class="player-favorite" id="playerFavorite" type="button" aria-label="Añadir Imaginación a favoritas" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+
+        <div class="player-center">
+          <button class="icon-button player-nav" id="prevStation" type="button" aria-label="Emisora anterior">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6.5 8.5 12l6.5 5.5M6 6v12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+          <button class="play-button" id="playPause" type="button" aria-label="Reproducir Imaginación 96.1 FM">
+            <span class="icon-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z"></path></svg>
+            </span>
+            <span class="icon-pause" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"></rect><rect x="13.5" y="5" width="4" height="14" rx="1.2"></rect></svg>
+            </span>
+            <span class="icon-spinner" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 20"></circle></svg>
+            </span>
+          </button>
+          <button class="icon-button player-nav" id="nextStation" type="button" aria-label="Siguiente emisora">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6.5 6.5 5.5L9 17.5M18 6v12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+          <div class="player-wave" id="playerWave" aria-hidden="true"></div>
+        </div>
+
+        <div class="player-volume">
+          <button class="icon-button" id="muteToggle" type="button" aria-label="Silenciar">
+            <svg class="icon-volume-on" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 9.5v5h3.3l4.2 3.5V6L7.8 9.5H4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path><path d="M15.3 9a4.2 4.2 0 0 1 0 6M18 6.6a8 8 0 0 1 0 10.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+            <svg class="icon-volume-off" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 9.5v5h3.3l4.2 3.5V6L7.8 9.5H4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path><path d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+          </button>
+          <label class="sr-only" for="volumeRange">Volumen</label>
+          <input id="volumeRange" type="range" min="0" max="100" step="1" value="80">
+          <span class="volume-value" id="volumeValue">80%</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="sr-only" id="liveAnnouncer" aria-live="polite" aria-atomic="true"></div>
+    <audio id="radioAudio" preload="none"></audio>
+  </body>
+</html>

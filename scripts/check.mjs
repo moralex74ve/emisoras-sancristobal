@@ -1,0 +1,88 @@
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+const checks = [];
+
+function check(name, condition, detail = "") {
+  checks.push(name);
+  if (!condition) failures.push(`${name}${detail ? ` — ${detail}` : ""}`);
+}
+
+function read(relativePath) {
+  return readFileSync(resolve(root, relativePath), "utf8");
+}
+
+const dataSource = read("assets/js/data.js");
+const sandbox = { window: {} };
+vm.runInNewContext(dataSource, sandbox, { filename: "assets/js/data.js" });
+const stations = Array.from(sandbox.window.RADIO_STATIONS || []);
+
+check("Hay 27 emisoras en el catálogo", stations.length === 27, `encontradas: ${stations.length}`);
+check("Los identificadores son únicos", new Set(stations.map((station) => station.id)).size === stations.length);
+check("Los nombres son únicos", new Set(stations.map((station) => station.name)).size === stations.length);
+check("Imaginación es la emisora inicial", stations[0]?.id === "imaginacion");
+
+const counts = {
+  FM: stations.filter((station) => station.band === "FM").length,
+  AM: stations.filter((station) => station.band === "AM").length,
+  ONLINE: stations.filter((station) => station.band === "ONLINE").length,
+};
+check("El reparto es 21 FM / 2 AM / 4 en línea", counts.FM === 21 && counts.AM === 2 && counts.ONLINE === 4, JSON.stringify(counts));
+
+const impactoDigital = stations.find((station) => station.id === "impacto-digital");
+check("Radio Impacto Digital está en el catálogo", Boolean(impactoDigital));
+if (impactoDigital) {
+  check("Radio Impacto Digital se muestra como señal en línea", impactoDigital.band === "ONLINE");
+  check("Radio Impacto Digital usa su señal oficial", impactoDigital.stream === "https://stream.zeno.fm/9hfny901wwzuv", impactoDigital.stream);
+  check("Radio Impacto Digital incluye su ubicación", impactoDigital.location === "Venezuela", impactoDigital.location);
+  check("Radio Impacto Digital se puede encontrar por su nombre corto", /impacto digital/i.test(`${impactoDigital.name} ${impactoDigital.alias}`));
+}
+
+for (const station of stations) {
+  check(`${station.name}: señal HTTPS`, /^https:\/\//.test(station.stream), station.stream);
+  const logoPath = resolve(root, station.logo.replace(/^\.\//, ""));
+  check(`${station.name}: logotipo local`, existsSync(logoPath), station.logo);
+  if (existsSync(logoPath)) check(`${station.name}: logotipo no vacío`, statSync(logoPath).size > 400, station.logo);
+  check(`${station.name}: frecuencia definida`, station.band === "ONLINE" || Boolean(station.frequency));
+  check(`${station.name}: placa válida`, ["dark", "light", "tile", "bare"].includes(station.plate), station.plate);
+  check(`${station.name}: color de acento`, /^#[0-9a-f]{6}$/i.test(station.accent), station.accent);
+  check(`${station.name}: color profundo`, /^#[0-9a-f]{6}$/i.test(station.deep), station.deep);
+}
+
+const html = read("index.html");
+check("El documento declara español", /<html lang="es">/.test(html));
+check("El documento tiene un solo h1", (html.match(/<h1\b/g) || []).length === 1);
+check("El documento incluye el reproductor", html.includes('id="player"'));
+check("El documento incluye el buscador", html.includes('id="stationSearch"'));
+check("El documento incluye la cuadrícula de emisoras", html.includes('id="stationGrid"'));
+check("El documento no carga fuentes remotas", !/<link[^>]+fonts\.(googleapis|gstatic)/.test(html));
+
+const assetReferences = [...html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)].map((match) => match[1]);
+for (const reference of new Set(assetReferences)) {
+  const target = reference.split("?")[0];
+  check(`Activo referenciado: ${target}`, existsSync(resolve(root, target.replace(/^\.\//, ""))), target);
+}
+
+const css = read("assets/css/styles.css");
+for (const match of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+  const reference = match[1];
+  if (reference.startsWith("data:")) continue;
+  check(`Fuente referenciada: ${reference}`, existsSync(resolve(root, "assets/css", reference)), reference);
+}
+
+check("La hoja evita animaciones para movimiento reducido", css.includes("prefers-reduced-motion: reduce"));
+check("La hoja tiene estilos móviles", css.includes("@media (max-width: 760px)"));
+check("La app registra favoritos en almacenamiento local", read("assets/js/app.js").includes("localStorage"));
+check("El servidor local existe", existsSync(resolve(root, "server.mjs")));
+
+if (failures.length) {
+  console.error(`\n${failures.length} comprobación(es) fallaron:\n- ${failures.join("\n- ")}`);
+  process.exitCode = 1;
+} else {
+  console.log(`OK · ${checks.length} comprobaciones superadas`);
+  console.log(`Catálogo: ${stations.length} emisoras (${counts.FM} FM, ${counts.AM} AM, ${counts.ONLINE} en línea)`);
+}
