@@ -12,6 +12,13 @@ El sitio se publica con **GitHub Pages** desde la rama `main`:
 
 No requiere compilación. GitHub Pages sirve `index.html` y la carpeta `assets/` tal como están; `.nojekyll` evita que el generador de Jekyll procese el contenido.
 
+## Indexación
+
+- `robots.txt` permite el rastreo y apunta al sitemap.
+- `sitemap.xml` declara la URL canónica del sitio.
+- `googledf254dc88e2d697d.html` es el archivo de verificación de Google Search Console.
+- `index.html` incluye `robots`, `canonical`, `og:url` y el enlace al sitemap.
+
 ## Lo que incluye
 
 - **27 emisoras reales**: 21 en FM, 2 en AM y 4 en línea. Son las 26 de San Cristóbal (que incluyen 3 señales en línea) más Radio Impacto Digital.
@@ -59,6 +66,8 @@ assets/js/app.js            Interacción, audio, filtros, favoritos y accesibili
 assets/stations/            Logotipos optimizados en WebP
 assets/fonts/               Manrope e Instrument Serif (WOFF2)
 assets/favicon.svg          Icono del sitio
+robots.txt                  Reglas de rastreo para buscadores
+sitemap.xml                 Mapa del sitio para Google
 server.mjs                  Servidor estático local sin dependencias
 scripts/check.mjs           Comprobación del catálogo y sus activos
 docs/PROVENANCE.md          Procedencia de datos y logotipos

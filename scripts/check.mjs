@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -78,6 +78,31 @@ check("La hoja evita animaciones para movimiento reducido", css.includes("prefer
 check("La hoja tiene estilos móviles", css.includes("@media (max-width: 760px)"));
 check("La app registra favoritos en almacenamiento local", read("assets/js/app.js").includes("localStorage"));
 check("El servidor local existe", existsSync(resolve(root, "server.mjs")));
+
+const robots = read("robots.txt");
+check("robots.txt permite el rastreo", /User-agent:\s*\*/i.test(robots) && /Allow:\s*\//i.test(robots));
+check(
+  "robots.txt apunta al sitemap publicado",
+  robots.includes("Sitemap: https://moralex74ve.github.io/emisoras-sancristobal/sitemap.xml"),
+);
+
+const sitemap = read("sitemap.xml");
+check("sitemap.xml es un documento XML", sitemap.startsWith("<?xml") && sitemap.includes("<urlset"));
+check(
+  "sitemap.xml incluye la portada publicada",
+  sitemap.includes("<loc>https://moralex74ve.github.io/emisoras-sancristobal/</loc>"),
+);
+check("index.html declara la URL canónica", html.includes('<link rel="canonical" href="https://moralex74ve.github.io/emisoras-sancristobal/">'));
+check("index.html enlaza el sitemap", html.includes('<link rel="sitemap" type="application/xml" href="./sitemap.xml">'));
+
+const googleVerificationFiles = readdirSync(root).filter((name) => /^google[0-9a-f]+\.html$/i.test(name));
+check("Hay un archivo de verificación de Google", googleVerificationFiles.length > 0);
+if (googleVerificationFiles.length) {
+  check(
+    "El archivo de verificación de Google tiene el contenido esperado",
+    read(googleVerificationFiles[0]).includes("google-site-verification:"),
+  );
+}
 
 if (failures.length) {
   console.error(`\n${failures.length} comprobación(es) fallaron:\n- ${failures.join("\n- ")}`);

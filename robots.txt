@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moralex74ve.github.io/emisoras-sancristobal/sitemap.xml
