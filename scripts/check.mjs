@@ -114,6 +114,7 @@ for (const station of stations) {
   check(`Ficha de ${station.name}: URL canónica`, page.includes(`<link rel="canonical" href="${canonical}">`), canonical);
   check(`Ficha de ${station.name}: datos estructurados`, page.includes("application/ld+json") && page.includes('"@type":"RadioStation"'));
   check(`Ficha de ${station.name}: logotipo local`, page.includes(`../../assets/stations/${station.id}.webp`));
+  check(`Ficha de ${station.name}: imagen social JPEG`, page.includes('property="og:image" content="https://moralex74ve.github.io/emisoras-sancristobal/assets/og-cover.jpg"'));
   check(`Ficha de ${station.name}: enlace para escuchar`, page.includes(`href="../../?emisora=${station.id}"`));
   check(`Ficha de ${station.name}: un solo h1`, (page.match(/<h1\b/g) || []).length === 1);
   check(`Ficha de ${station.name}: no usa la app del reproductor`, !page.includes("../assets/js/app.js"));
@@ -134,6 +135,25 @@ if (googleVerificationFiles.length) {
     read(googleVerificationFiles[0]).includes("google-site-verification:"),
   );
 }
+
+const ogCoverPath = resolve(root, "assets/og-cover.jpg");
+check("Existe la imagen para compartir", existsSync(ogCoverPath));
+if (existsSync(ogCoverPath)) {
+  const ogCover = readFileSync(ogCoverPath);
+  check("La imagen social es JPEG", ogCover[0] === 0xff && ogCover[1] === 0xd8);
+  check("La imagen social pesa menos de 300 KB", ogCover.length < 300 * 1024, `${ogCover.length} bytes`);
+}
+check(
+  "index.html usa la imagen social JPEG",
+  html.includes('<meta property="og:image" content="https://moralex74ve.github.io/emisoras-sancristobal/assets/og-cover.jpg">'),
+);
+check("index.html declara dimensiones de la imagen social", html.includes('property="og:image:width" content="1200"') && html.includes('property="og:image:height" content="630"'));
+for (const icon of ["favicon.ico", "assets/icons/favicon-16x16.png", "assets/icons/favicon-32x32.png", "assets/icons/apple-touch-icon.png", "assets/icons/icon-192.png", "assets/icons/icon-512.png"]) {
+  check(`Icono disponible: ${icon}`, existsSync(resolve(root, icon)), icon);
+}
+const manifest = JSON.parse(read("site.webmanifest"));
+check("El manifiesto declara los iconos 192 y 512", manifest.icons.some((icon) => icon.sizes === "192x192") && manifest.icons.some((icon) => icon.sizes === "512x512"));
+check("index.html enlaza el manifiesto y el icono táctil", html.includes('rel="manifest"') && html.includes('rel="apple-touch-icon"'));
 
 if (failures.length) {
   console.error(`\n${failures.length} comprobación(es) fallaron:\n- ${failures.join("\n- ")}`);

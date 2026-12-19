@@ -18,6 +18,8 @@ No requiere compilación. GitHub Pages sirve `index.html` y la carpeta `assets/`
 - `sitemap.xml` declara la portada y las 27 fichas de emisoras.
 - `googledf254dc88e2d697d.html` es el archivo de verificación de Google Search Console.
 - `index.html` incluye `robots`, `canonical`, `og:url`, `og:image`, `twitter:card` y el enlace al sitemap.
+- La imagen para compartir es un JPEG de **1200 × 630** (`assets/og-cover.jpg`, menos de 300 KB) compatible con WhatsApp, Facebook, X y LinkedIn; se usa en la portada y en las 27 fichas.
+- Hay favicon SVG, ICO y PNG, icono táctil de Apple, iconos de 192/512 px y un `site.webmanifest` para instalación y resultados de búsqueda.
 - La portada y cada ficha incluyen datos estructurados JSON-LD (`WebSite`, `CollectionPage`, `ItemList`, `RadioStation`, `BreadcrumbList` y `FAQPage`).
 - El índice «Todas las emisoras, una por una» enlaza las 27 fichas desde la portada, y las preguntas frecuentes aportan contenido específico sobre las radios de San Cristóbal.
 - Cada emisora tiene una ficha propia en `emisoras/<id>/` con título, descripción, URL canónica y datos estructurados únicos.
@@ -81,8 +83,12 @@ assets/stations/            Logotipos optimizados en WebP
 assets/stations/thumbs/     Miniaturas para tarjetas y fichas relacionadas
 assets/fonts/               Manrope e Instrument Serif (WOFF2)
 assets/favicon.svg          Icono del sitio
+assets/icons/               Favicon PNG, icono táctil e iconos de app
+assets/og-cover.jpg         Imagen social JPEG de 1200 × 630
 assets/css/station.css      Estilos de las fichas individuales
 emisoras/                   Fichas estáticas de las 27 emisoras
+site.webmanifest            Manifiesto de la aplicación web
+favicon.ico                 Icono clásico multirresolución
 robots.txt                  Reglas de rastreo para buscadores
 sitemap.xml                 Mapa del sitio (portada + 27 fichas)
 server.mjs                  Servidor estático local sin dependencias

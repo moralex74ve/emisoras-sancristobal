@@ -289,11 +289,23 @@ function stationPage(station) {
     <meta property="og:title" content="${escapeHtml(title)}">
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:url" content="${canonical}">
-    <meta property="og:image" content="${BASE}/assets/stations/${station.id}.webp">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="${BASE}/assets/og-cover.jpg">
+    <meta property="og:image:secure_url" content="${BASE}/assets/og-cover.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Radio San Cristóbal: 27 emisoras en vivo en un solo dial">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escapeHtml(title)}">
     <meta name="twitter:description" content="${escapeHtml(description)}">
+    <meta name="twitter:image" content="${BASE}/assets/og-cover.jpg">
+    <meta name="twitter:image:alt" content="Radio San Cristóbal: 27 emisoras en vivo en un solo dial">
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/icons/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="../../assets/icons/favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+    <link rel="manifest" href="../../site.webmanifest">
     <link rel="preload" href="${logoPath}" as="image" type="image/webp">
     <link rel="preload" href="../../assets/fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../assets/css/styles.css">
@@ -453,6 +465,19 @@ const homeJsonLd = {
       url: `${BASE}/`,
       description: HOME_DESCRIPTION,
       inLanguage: "es-VE",
+      publisher: { "@id": `${BASE}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${BASE}/#organization`,
+      name: SITE_NAME,
+      url: `${BASE}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${BASE}/assets/icons/icon-512.png`,
+        width: 512,
+        height: 512,
+      },
     },
     {
       "@type": "CollectionPage",
