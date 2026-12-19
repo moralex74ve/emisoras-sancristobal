@@ -15,9 +15,23 @@ No requiere compilación. GitHub Pages sirve `index.html` y la carpeta `assets/`
 ## Indexación
 
 - `robots.txt` permite el rastreo y apunta al sitemap.
-- `sitemap.xml` declara la URL canónica del sitio.
+- `sitemap.xml` declara la portada y las 27 fichas de emisoras.
 - `googledf254dc88e2d697d.html` es el archivo de verificación de Google Search Console.
-- `index.html` incluye `robots`, `canonical`, `og:url` y el enlace al sitemap.
+- `index.html` incluye `robots`, `canonical`, `og:url`, `og:image`, `twitter:card` y el enlace al sitemap.
+- La portada y cada ficha incluyen datos estructurados JSON-LD (`WebSite`, `CollectionPage`, `ItemList`, `RadioStation`, `BreadcrumbList` y `FAQPage`).
+- El índice «Todas las emisoras, una por una» enlaza las 27 fichas desde la portada, y las preguntas frecuentes aportan contenido específico sobre las radios de San Cristóbal.
+- Cada emisora tiene una ficha propia en `emisoras/<id>/` con título, descripción, URL canónica y datos estructurados únicos.
+
+### Generar las fichas y el sitemap
+
+Las fichas, el índice de portada, las preguntas frecuentes estructuradas y el sitemap se generan desde `assets/js/data.js`:
+
+```bash
+npm run build:seo
+npm run check
+```
+
+No edites a mano el contenido situado entre los marcadores `SEO-*` de `index.html`: se reemplaza al ejecutar `build:seo`.
 
 ## Lo que incluye
 
@@ -64,12 +78,16 @@ assets/css/styles.css       Sistema visual, estados y adaptación móvil
 assets/js/data.js           Catálogo curado de las 27 emisoras
 assets/js/app.js            Interacción, audio, filtros, favoritos y accesibilidad
 assets/stations/            Logotipos optimizados en WebP
+assets/stations/thumbs/     Miniaturas para tarjetas y fichas relacionadas
 assets/fonts/               Manrope e Instrument Serif (WOFF2)
 assets/favicon.svg          Icono del sitio
+assets/css/station.css      Estilos de las fichas individuales
+emisoras/                   Fichas estáticas de las 27 emisoras
 robots.txt                  Reglas de rastreo para buscadores
-sitemap.xml                 Mapa del sitio para Google
+sitemap.xml                 Mapa del sitio (portada + 27 fichas)
 server.mjs                  Servidor estático local sin dependencias
 scripts/check.mjs           Comprobación del catálogo y sus activos
+scripts/build-seo.mjs       Generador de fichas, índice, JSON-LD y sitemap
 docs/PROVENANCE.md          Procedencia de datos y logotipos
 ```
 

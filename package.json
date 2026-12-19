@@ -5,6 +5,7 @@
   "description": "Directorio y reproductor en vivo de las emisoras de San Cristóbal, Táchira.",
   "type": "module",
   "scripts": {
+    "build:seo": "node scripts/build-seo.mjs",
     "dev": "node server.mjs",
     "start": "node server.mjs",
     "check": "node scripts/check.mjs"

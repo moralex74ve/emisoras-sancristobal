@@ -17,6 +17,7 @@ window.RADIO_STATIONS = [
     "frequency": "",
     "band": "ONLINE",
     "alias": "Impacto Digital, Impacto Digital FM, La Radio del Pueblo de Dios, música cristiana, gospel, religiosa",
+    "slogan": "La Radio del Pueblo de Dios",
     "location": "Venezuela",
     "stream": "https://stream.zeno.fm/9hfny901wwzuv",
     "logo": "./assets/stations/impacto-digital.webp",

@@ -47,9 +47,14 @@ const server = createServer(async (req, res) => {
   }
 
   try {
-    const info = await stat(filePath);
+    let targetPath = filePath;
+    let info = await stat(targetPath);
+    if (info.isDirectory()) {
+      targetPath = join(targetPath, "index.html");
+      info = await stat(targetPath);
+    }
     if (!info.isFile()) throw new Error("No es un archivo");
-    const ext = extname(filePath).toLowerCase();
+    const ext = extname(targetPath).toLowerCase();
     res.writeHead(200, {
       "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
       "Content-Length": info.size,
@@ -60,7 +65,7 @@ const server = createServer(async (req, res) => {
       res.end();
       return;
     }
-    createReadStream(filePath).pipe(res);
+    createReadStream(targetPath).pipe(res);
   } catch {
     send(res, 404, "No encontrado");
   }

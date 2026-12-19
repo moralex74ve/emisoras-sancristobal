@@ -47,6 +47,9 @@ for (const station of stations) {
   const logoPath = resolve(root, station.logo.replace(/^\.\//, ""));
   check(`${station.name}: logotipo local`, existsSync(logoPath), station.logo);
   if (existsSync(logoPath)) check(`${station.name}: logotipo no vacío`, statSync(logoPath).size > 400, station.logo);
+  const thumbPath = resolve(root, station.logo.replace(/^\.\//, "").replace("/stations/", "/stations/thumbs/"));
+  check(`${station.name}: miniatura local`, existsSync(thumbPath), thumbPath);
+  if (existsSync(thumbPath)) check(`${station.name}: miniatura no vacía`, statSync(thumbPath).size > 400, thumbPath);
   check(`${station.name}: frecuencia definida`, station.band === "ONLINE" || Boolean(station.frequency));
   check(`${station.name}: placa válida`, ["dark", "light", "tile", "bare"].includes(station.plate), station.plate);
   check(`${station.name}: color de acento`, /^#[0-9a-f]{6}$/i.test(station.accent), station.accent);
@@ -94,6 +97,34 @@ check(
 );
 check("index.html declara la URL canónica", html.includes('<link rel="canonical" href="https://moralex74ve.github.io/emisoras-sancristobal/">'));
 check("index.html enlaza el sitemap", html.includes('<link rel="sitemap" type="application/xml" href="./sitemap.xml">'));
+check("index.html incluye datos estructurados", html.includes('application/ld+json') && html.includes('"@type":"ItemList"'));
+check("index.html incluye el índice de emisoras", html.includes('id="indice-emisoras"'));
+check("index.html incluye las preguntas frecuentes", html.includes('id="preguntas-frecuentes"') && html.includes("FAQPage"));
+check("Existe la hoja de estilos de las fichas", existsSync(resolve(root, "assets/css/station.css")));
+
+let stationPages = 0;
+for (const station of stations) {
+  const relativePath = `emisoras/${station.id}/index.html`;
+  const exists = existsSync(resolve(root, relativePath));
+  check(`Ficha de ${station.name}: existe`, exists, relativePath);
+  if (!exists) continue;
+  stationPages += 1;
+  const page = read(relativePath);
+  const canonical = `https://moralex74ve.github.io/emisoras-sancristobal/emisoras/${station.id}/`;
+  check(`Ficha de ${station.name}: URL canónica`, page.includes(`<link rel="canonical" href="${canonical}">`), canonical);
+  check(`Ficha de ${station.name}: datos estructurados`, page.includes("application/ld+json") && page.includes('"@type":"RadioStation"'));
+  check(`Ficha de ${station.name}: logotipo local`, page.includes(`../../assets/stations/${station.id}.webp`));
+  check(`Ficha de ${station.name}: enlace para escuchar`, page.includes(`href="../../?emisora=${station.id}"`));
+  check(`Ficha de ${station.name}: un solo h1`, (page.match(/<h1\b/g) || []).length === 1);
+  check(`Ficha de ${station.name}: no usa la app del reproductor`, !page.includes("../assets/js/app.js"));
+}
+check("Se generaron las 27 fichas", stationPages === stations.length, `${stationPages} de ${stations.length}`);
+check("El índice enlaza las 27 fichas", stations.every((station) => html.includes(`href="./emisoras/${station.id}/"`)));
+check("El sitemap incluye las 27 fichas y la portada", (sitemap.match(/<loc>/g) || []).length === stations.length + 1);
+check(
+  "El sitemap incluye cada ficha",
+  stations.every((station) => sitemap.includes(`<loc>https://moralex74ve.github.io/emisoras-sancristobal/emisoras/${station.id}/</loc>`)),
+);
 
 const googleVerificationFiles = readdirSync(root).filter((name) => /^google[0-9a-f]+\.html$/i.test(name));
 check("Hay un archivo de verificación de Google", googleVerificationFiles.length > 0);

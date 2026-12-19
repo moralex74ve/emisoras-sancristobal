@@ -9,6 +9,7 @@
   const VOLUME_KEY = "radio-sc:volume:v1";
   const CONNECT_TIMEOUT = 18000;
   const DEFAULT_STATION = "imaginacion";
+  const HOME_TITLE = "Emisoras de San Cristóbal, Táchira en vivo | Radio San Cristóbal";
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -150,6 +151,10 @@
     return station.band === "ONLINE";
   }
 
+  function stationLogoSmall(station) {
+    return station.logo.replace("/stations/", "/stations/thumbs/");
+  }
+
   function frequencyLabel(station) {
     return isOnline(station) ? "En línea" : `${station.frequency} ${station.band}`;
   }
@@ -210,7 +215,7 @@
     if (state.playerState === "playing" && station) {
       document.title = `▶ ${station.name} ${frequencyLabel(station)} | Radio San Cristóbal`;
     } else {
-      document.title = "Radio San Cristóbal en vivo | radio.com.ve";
+      document.title = HOME_TITLE;
     }
   }
 
@@ -246,6 +251,13 @@
     return `Reproducir ${station.name} ${stationSpeechLabel(station)}`;
   }
 
+  function actionWordFor(playerState) {
+    if (playerState === "playing" || playerState === "loading") return "Pausar";
+    if (playerState === "paused") return "Reanudar";
+    if (playerState === "error") return "Reintentar";
+    return "Reproducir";
+  }
+
   function cardTemplate(station, index) {
     const online = isOnline(station);
     const bandLabel = online ? "En línea" : station.band;
@@ -254,12 +266,13 @@
     const frequency = frequencyLabel(station);
     return `
       <article class="station-card" data-id="${escapeHtml(station.id)}" style="--accent: ${escapeHtml(station.accent)}; --deep: ${escapeHtml(station.deep)}">
-        <button class="station-pick" type="button" data-pick="${escapeHtml(station.id)}" aria-label="Reproducir ${escapeHtml(station.name)} ${escapeHtml(stationSpeechLabel(station))}">
+        <button class="station-pick" type="button" data-pick="${escapeHtml(station.id)}">
+          <span class="sr-only station-action">Reproducir</span>
           <span class="station-art">
             <span class="art-band">${escapeHtml(bandLabel)}</span>
             <span class="art-freq-ghost" aria-hidden="true">${escapeHtml(ghost)}</span>
             <span class="logo-frame plate--${escapeHtml(station.plate)}">
-              <img src="${escapeHtml(station.logo)}" alt="${escapeHtml(alt)}" loading="eager" decoding="async" draggable="false">
+              <img src="${escapeHtml(stationLogoSmall(station))}" alt="${escapeHtml(alt)}" width="480" height="480" loading="${index < 8 ? "eager" : "lazy"}" decoding="async" draggable="false">
             </span>
             <span class="station-orb" aria-hidden="true">${ICONS.play}</span>
           </span>
@@ -423,7 +436,9 @@
       const pick = $(".station-pick", card);
       if (selected) pick.setAttribute("aria-current", "true");
       else pick.removeAttribute("aria-current");
-      pick.setAttribute("aria-label", buttonLabelFor(station, selected ? state.playerState : "idle"));
+      pick.removeAttribute("aria-label");
+      const action = $(".station-action", pick);
+      if (action) action.textContent = actionWordFor(selected ? state.playerState : "idle");
 
       const orb = $(".station-orb", card);
       if (selected && (state.playerState === "playing" || state.playerState === "paused" || state.playerState === "error")) {
@@ -463,7 +478,6 @@
 
     const controlLabel = buttonLabelFor(station, nextState);
     dom.playPause.setAttribute("aria-label", controlLabel);
-    dom.heroPlay.setAttribute("aria-label", controlLabel);
     dom.heroTunerPlay.setAttribute("aria-label", controlLabel);
     dom.playPause.setAttribute("aria-busy", String(nextState === "loading"));
     dom.heroPlay.setAttribute("aria-busy", String(nextState === "loading"));
@@ -510,7 +524,7 @@
 
     dom.player.style.setProperty("--accent", station.accent);
     dom.playerLogoWrap.className = `player-logo plate--${station.plate}`;
-    dom.playerLogo.src = station.logo;
+    dom.playerLogo.src = stationLogoSmall(station);
     dom.playerLogo.alt = dom.heroLogo.alt;
     dom.playerName.textContent = station.name;
     dom.playerMeta.textContent = stationMeta(station);
